@@ -16,6 +16,10 @@ a{color:#0F6E5C}a:hover{color:#0A5446}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0F6E5C;outline-offset:2px}
 h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
+.pop{animation:dcpop .45s ease both}
+@keyframes dcpop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.swipe{scrollbar-width:none}.swipe::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #F5F6F3; color: #1C2321; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; overflow: hidden">
@@ -181,18 +185,18 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 19px">Aprende</h2>
 <sc-for list="{{ reto.ap }}" as="p" hint-placeholder-count="2">
-<p style="margin: 0">{{ p.t }}</p>
+<p style="margin: 0; font-size: 18px">{{ p.t }}</p>
 </sc-for>
-<p style="margin: 0; font-weight: 600">{{ reto.lh }}</p>
-<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-weight: 600; font-size: 18px">{{ reto.lh }}</p>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 18px">
 <sc-for list="{{ reto.ll }}" as="li" hint-placeholder-count="3">
 <li>{{ li.t }}</li>
 </sc-for>
 </ul>
 <sc-if value="{{ reto.hasAp2 }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0">{{ reto.ap2 }}</p>
+<p style="margin: 0; font-size: 18px">{{ reto.ap2 }}</p>
 </sc-if>
-<div style="padding: 12px 14px; border-radius: 14px; background: #EEF6F3; border-left: 4px solid #0F6E5C; font-size: 15px"><b>Recuerda:</b> {{ reto.rec }}</div>
+<div style="padding: 14px 16px; border-radius: 16px; background: #EEF6F3; font-size: 18px"><b>Recuerda:</b> {{ reto.rec }}</div>
 </section>
 <button onClick="{{ reto.toQuiz }}" style="min-height: 54px; border: none; border-radius: 16px; background: #0F6E5C; color: #FFFFFF; font-weight: 700; font-size: 17px">Comprobar lo aprendido</button>
 </sc-if>
@@ -200,20 +204,27 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
 <sc-if value="{{ reto.isQuiz }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 600; color: #4F5A55">Comprueba lo aprendido · Pregunta {{ reto.qn }} de 3</span>
-<h1 style="margin: 0; font-size: 21px; line-height: 1.3">{{ reto.q }}</h1>
+<h1 style="margin: 0; font-size: 24px; line-height: 1.3">{{ reto.q }}</h1>
 </div>
 <div role="group" aria-label="Respuestas" style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{ reto.opts }}" as="o" hint-placeholder-count="3">
 <button onClick="{{ o.pick }}" disabled="{{ o.dis }}" style="{{ o.style }}">
 <span style="{{ o.ltStyle }}">{{ o.lt }}</span>
-<span style="flex: 1">{{ o.t }}</span>
+<span style="flex: 1; font-size: 18px; line-height: 1.35">{{ o.t }}</span>
 </button>
 </sc-for>
 </div>
 <sc-if value="{{ reto.answered }}" hint-placeholder-val="{{ false }}">
 <div aria-live="polite" style="{{ reto.explStyle }}">
-<b>{{ reto.verdict }}</b>
-<p style="margin: 4px 0 0">{{ reto.expl }}</p>
+<sc-if value="{{ reto.isOk }}" hint-placeholder-val="{{ false }}">
+<span class="pop" style="flex: none; width: 56px; height: 56px; border-radius: 50%; background: #FFE7A8; color: #8A5A00; display: flex; align-items: center; justify-content: center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="#F2B93B" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+</span>
+</sc-if>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<b style="font-size: 20px">{{ reto.verdict }}</b>
+<span style="font-size: 17px">{{ reto.expl }}</span>
+</span>
 </div>
 <button onClick="{{ reto.nextQ }}" style="min-height: 54px; border: none; border-radius: 16px; background: #0F6E5C; color: #FFFFFF; font-weight: 700; font-size: 17px">{{ reto.nextLabel }}</button>
 </sc-if>
@@ -352,9 +363,87 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif}
 </article>
 </sc-if>
 
+<!-- FICHA LIGERA (formato fácil de leer, en prueba) -->
+<sc-if value="{{ isLiteFicha }}" hint-placeholder-val="{{ false }}">
+<article style="display: flex; flex-direction: column; gap: 26px; margin: -20px -16px -28px; padding: 24px 18px 36px; background: #FBF8F3; font-size: 18px; line-height: 1.5">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="{{ lite.areaStyle }}">{{ lite.area }}</span>
+<h1 style="margin: 0; font-size: 31px; line-height: 1.12">{{ lite.titulo }}</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.4; color: #2C3531">{{ lite.clave }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E6DFD3; font-size: 16px; color: #3E4944">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ lite.tiempo }}</span>
+<button onClick="{{ lite.speak }}" aria-pressed="{{ lite.speaking }}" style="{{ lite.speakStyle }}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>{{ lite.speakLabel }}</button>
+</div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 23px">3 consejos</h2>
+<div class="swipe" ref="{{ setCards }}" onScroll="{{ lite.onScroll }}" style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px; padding: 4px 18px 8px">
+<sc-for list="{{ lite.cards }}" as="c" hint-placeholder-count="3">
+<div style="flex: none; width: 84%; box-sizing: border-box; scroll-snap-align: center; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-height: 260px; padding: 26px 22px; background: #FFFFFF; border: 1px solid #ECE6DC; border-radius: 26px">
+<span style="{{ c.icoStyle }}"><sc-if value="{{ c.isClock }}" hint-placeholder-val="{{ true }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg></sc-if><sc-if value="{{ c.isBook }}" hint-placeholder-val="{{ false }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg></sc-if><sc-if value="{{ c.isMoon }}" hint-placeholder-val="{{ false }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if></span>
+<span style="font-size: 15px; font-weight: 600; color: #6B5F4E">Consejo {{ c.n }} de 3</span>
+<h3 style="margin: 0; font-size: 25px; line-height: 1.2">{{ c.t }}</h3>
+<p style="margin: 0; font-size: 18px; color: #3E4944">{{ c.d }}</p>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button onClick="{{ lite.prev }}" aria-label="Consejo anterior" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #D9D1C4; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+</button>
+<span style="display: flex; gap: 8px" aria-label="{{ lite.dotsLabel }}">
+<sc-for list="{{ lite.dots }}" as="d" hint-placeholder-count="3"><span style="{{ d.style }}"></span></sc-for>
+</span>
+<button onClick="{{ lite.next }}" aria-label="Consejo siguiente" style="width: 52px; height: 52px; border-radius: 50%; border: none; background: #0F6E5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 22px 20px; background: #E3F1EC; border-radius: 24px">
+<h2 style="margin: 0; font-size: 23px; color: #0A4F42">Hoy prueba esto</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.4; color: #12352E">{{ lite.hoy }}</p>
+<button onClick="{{ lite.okToggle }}" aria-pressed="{{ lite.okPressed }}" style="{{ lite.okStyle }}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ lite.okLabel }}</button>
+</section>
+
+<section style="display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: #EAF0F8; border-radius: 24px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #1F4E79; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<b style="color: #1F4E79">¿Sabías que…?</b>
+<span>{{ lite.sabias }}</span>
+</span>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #FDF1E6; border-radius: 24px">
+<h2 style="margin: 0; font-size: 22px; color: #7A3E0A">Pide ayuda si…</h2>
+<sc-for list="{{ lite.ayuda }}" as="a" hint-placeholder-count="3">
+<span style="display: flex; gap: 10px"><span aria-hidden="true" style="color: #B45309; font-weight: 700">•</span><span>{{ a.t }}</span></span>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding: 14px 16px; background: #FFFFFF; border-radius: 16px; border: 1px solid #F0C9C9">
+<sc-for list="{{ lite.urgente }}" as="u" hint-placeholder-count="2">
+<span style="display: flex; gap: 10px; color: #8E1B1B; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span>{{ u.t }}</span></span>
+</sc-for>
+</div>
+</section>
+
+<button onClick="{{ lite.openFull }}" style="min-height: 56px; border-radius: 16px; border: 1px solid #0F6E5C; background: #FFFFFF; color: #0F6E5C; font-weight: 700; font-size: 17px">Leer la ficha completa</button>
+<p style="margin: 0; font-size: 14px; color: #5A5247">Información educativa general. No sustituye a tu servicio médico ni al de Prevención. Texto provisional pendiente de validación.</p>
+</article>
+</sc-if>
+
 <!-- FICHA COMPLETA (formato de las fichas redactadas) -->
 <sc-if value="{{ isFullFicha }}" hint-placeholder-val="{{ false }}">
 <article style="display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{ full.hasLite }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ full.toLite }}" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #0F6E5C; background: #FFFFFF; color: #0F6E5C; font-weight: 600">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Volver a la versión corta</button>
+</sc-if>
 <div style="{{ full.headStyle }}">
 <span style="font-size: 12.5px; font-weight: 700">{{ full.area }}</span>
 <h1 style="margin: 0; font-size: 28px; line-height: 1.15; color: #1C2321">{{ full.titulo }}</h1>
@@ -698,6 +787,22 @@ const RETOS = [
 const TINT = { mus: ['#E4EEF8', '#1F4E79'], fis: ['#E8F3E6', '#2F5E2A'], men: ['#F1E9F6', '#5B3A73'], des: ['#E7E8F7', '#363C80'], ali: ['#E2F2F4', '#1D5E66'], pre: ['#F6ECE2', '#7A4A1F'] };
 const ESTADOS = { espalda: 'En revisión', descanso: 'Borrador', hidratacion: 'En revisión' };
 const PKEY = 'preit-canvas-puntos';
+// Versión ligera (prueba): resumen corto de la ficha redactada, para leer de un vistazo
+const LITE = {
+  descanso: {
+    clave: 'Dormir bien te ayuda a recuperar fuerzas para mañana.',
+    tiempo: '1 min de lectura',
+    cards: [
+      { k: 'clock', icon: '12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', t: 'Acuéstate a la misma hora', d: 'Cuando tus turnos lo permitan. Tu cuerpo se acostumbra.' },
+      { k: 'book', icon: '4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5', t: 'Relájate antes de dormir', d: 'Lee, pon música suave o date una ducha.' },
+      { k: 'moon', icon: '20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z', t: 'Habitación oscura y tranquila', d: 'Y a una temperatura cómoda.' }
+    ],
+    hoy: 'Esta noche, deja el móvil un rato antes de acostarte.',
+    sabias: 'Casi todos los adultos necesitan entre 7 y 9 horas de sueño.',
+    ayuda: ['Duermes mal casi todas las noches.', 'Tienes mucho sueño durante el día.', 'Roncas fuerte y alguien nota pausas al respirar.'],
+    urgente: ['Si te entra sueño conduciendo, para en un sitio seguro.', 'Emergencia: llama al 112.']
+  }
+};
 const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const isEmo = (s) => /^[^A-Za-zÁÉÍÓÚÑáéíóúñ¿¡0-9«"(]/.test(s);
@@ -712,20 +817,27 @@ class Component extends DCLogic {
     super(props);
     let pts = {};
     try { pts = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { pts = {}; }
-    this.state = { screen: 'home', cat: null, ficha: null, act: null, q: '', hist: [], more: {}, ok: {}, pts, rt: null };
+    this.state = { screen: 'home', cat: null, ficha: null, act: null, q: '', hist: [], more: {}, ok: {}, pts, rt: null, fullOf: {}, card: 0, speaking: false, noVoice: false };
   }
   componentDidUpdate(pp, ps) {
     const s = this.state;
     if (!ps || !s) return;
-    const k = (x) => x.screen + '|' + x.ficha + '|' + x.cat + '|' + (x.rt ? x.rt.id + x.rt.ph + x.rt.qi : '');
+    const k = (x) => x.screen + '|' + x.ficha + '|' + x.cat + '|' + (x.fullOf && x.fullOf[x.ficha] ? 'f' : '') + '|' + (x.rt ? x.rt.id + x.rt.ph + x.rt.qi : '');
     if (this.scrollEl && k(ps) !== k(s)) this.scrollEl.scrollTop = 0;
   }
+  componentWillUnmount() { this.stopVoice(); }
+  stopVoice() {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (this.state.speaking) this.setState({ speaking: false });
+  }
   go(screen, extra) {
+    this.stopVoice();
     const s = this.state;
     const hist = s.hist.concat([{ screen: s.screen, cat: s.cat, ficha: s.ficha }]).slice(-20);
-    this.setState(Object.assign({ screen, hist }, extra || {}));
+    this.setState(Object.assign({ screen, hist, card: 0 }, extra || {}));
   }
   tab(screen) {
+    this.stopVoice();
     this.setState({ screen, rt: null, hist: screen === 'home' ? [] : [{ screen: 'home', cat: null, ficha: null }] });
   }
   fichaItem(id) {
@@ -832,6 +944,57 @@ class Component extends DCLogic {
     }
     return out;
   }
+  liteVals(id) {
+    const L = LITE[id], f = FICHAS[id], tn = TINT[f.cat], s = this.state, n = L.cards.length;
+    const scrollTo = (i) => {
+      const el = this.cardsEl, j = Math.max(0, Math.min(n - 1, i));
+      if (el) {
+        const max = el.scrollWidth - el.clientWidth;
+        let smooth = true;
+        try { smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        el.scrollTo({ left: n > 1 ? max * j / (n - 1) : 0, behavior: smooth ? 'smooth' : 'auto' });
+      }
+      this.setState({ card: j });
+    };
+    const text = [f.titulo, L.clave].concat(L.cards.map((c, i) => 'Consejo ' + (i + 1) + '. ' + c.t + '. ' + c.d), ['Hoy prueba esto. ' + L.hoy, '¿Sabías que? ' + L.sabias, 'Pide ayuda si. ' + L.ayuda.join(' ')], L.urgente).join(' ');
+    const on = !!s.ok[id];
+    return {
+      titulo: f.titulo, area: CATS[f.cat].nombre, clave: L.clave, tiempo: L.tiempo,
+      areaStyle: 'align-self: flex-start; font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: ' + tn[0] + '; color: ' + tn[1],
+      cards: L.cards.map((c, i) => ({ n: i + 1, t: c.t, d: c.d, isClock: c.k === 'clock', isBook: c.k === 'book', isMoon: c.k === 'moon',
+        icoStyle: 'width: 76px; height: 76px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: ' + tn[0] + '; color: ' + tn[1] })),
+      dots: L.cards.map((c, i) => ({ style: 'height: 10px; border-radius: 999px; transition: width .2s; width: ' + (i === s.card ? '26px' : '10px') + '; background: ' + (i === s.card ? '#0F6E5C' : '#D9D1C4') })),
+      dotsLabel: 'Consejo ' + (s.card + 1) + ' de ' + n,
+      onScroll: (e) => {
+        const el = e.currentTarget || e.target, max = el.scrollWidth - el.clientWidth;
+        const i = max > 0 ? Math.round(el.scrollLeft / max * (n - 1)) : 0;
+        if (i !== this.state.card) this.setState({ card: i });
+      },
+      prev: () => scrollTo(s.card - 1), next: () => scrollTo(s.card + 1),
+      hoy: L.hoy, sabias: L.sabias,
+      ayuda: L.ayuda.map((t) => ({ t })), urgente: L.urgente.map((t) => ({ t })),
+      okPressed: on ? 'true' : 'false', okLabel: on ? '¡Hecho! Lo tendré en cuenta' : 'Lo tendré en cuenta',
+      okToggle: () => this.setState({ ok: Object.assign({}, this.state.ok, { [id]: !on }) }),
+      okStyle: 'align-self: flex-start; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 20px; border-radius: 16px; font-weight: 700; font-size: 17px; border: 2px solid #0F6E5C; ' + (on ? 'background: #0F6E5C; color: #FFFFFF' : 'background: #FFFFFF; color: #0F6E5C'),
+      speaking: s.speaking ? 'true' : 'false',
+      speakLabel: s.speaking ? 'Parar audio' : s.noVoice ? 'Audio no disponible aquí' : 'Escuchar',
+      speakStyle: 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 16px; border: 2px solid #0F6E5C; ' + (s.speaking ? 'background: #0F6E5C; color: #FFFFFF' : 'background: #FFFFFF; color: #0F6E5C'),
+      speak: () => {
+        try {
+          const ss = window.speechSynthesis;
+          if (!ss || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ noVoice: true }); return; }
+          if (this.state.speaking) { ss.cancel(); this.setState({ speaking: false }); return; }
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'es-ES'; u.rate = 0.95;
+          u.onend = () => this.setState({ speaking: false });
+          u.onerror = () => this.setState({ speaking: false });
+          ss.cancel(); ss.speak(u);
+          this.setState({ speaking: true, noVoice: false });
+        } catch (e) { this.setState({ noVoice: true, speaking: false }); }
+      },
+      openFull: () => { this.stopVoice(); this.setState({ fullOf: Object.assign({}, this.state.fullOf, { [id]: true }) }); }
+    };
+  }
   fullVals(id) {
     const f = FICHAS[id].full, tn = TINT[f.cat], hd = f.hd || {};
     const plain = 'display: flex; flex-direction: column; gap: 10px';
@@ -846,6 +1009,7 @@ class Component extends DCLogic {
     add('cons', { cons: true });
     return {
       titulo: f.ti, promesa: f.pr, area: CATS[f.cat].nombre,
+      hasLite: !!LITE[id], toLite: () => this.setState({ fullOf: Object.assign({}, this.state.fullOf, { [id]: false }), card: 0 }),
       headStyle: 'display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 20px; background: ' + tn[0] + '; color: ' + tn[1],
       secs, relTitle: hd.rel || 'También te puede interesar',
       rel: f.rel.map((r) => ({ titulo: r[1] && FICHAS[r[1]] ? FICHAS[r[1]].titulo : r[0], has: !!(r[1] && FICHAS[r[1]]), soon: !(r[1] && FICHAS[r[1]]), open: r[1] && FICHAS[r[1]] ? () => this.go('ficha', { ficha: r[1] }) : null })),
@@ -878,17 +1042,17 @@ class Component extends DCLogic {
     };
     if (st.ph === 'q') {
       const q = r.qs[st.qi], an = st.ans[st.qi], done = an != null, ok = an === q.c;
-      v.qn = st.qi + 1; v.q = q.q; v.answered = done;
+      v.qn = st.qi + 1; v.q = q.q; v.answered = done; v.isOk = done && ok;
       v.opts = q.o.map((t, i) => {
         const good = done && i === q.c, bad = done && i === an && !ok;
         return { t, dis: done, lt: good ? '✓' : bad ? '✕' : 'ABC'[i],
           pick: () => { if (st.ans[st.qi] == null) { const ans = st.ans.slice(); ans[st.qi] = i; this.setState({ rt: Object.assign({}, st, { ans }) }); } },
-          style: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 10px 14px; border-radius: 14px; text-align: left; font-weight: 500; ' + (good ? 'background: #EAF6EC; border: 2px solid #2F7D3A' : bad ? 'background: #FDECEA; border: 2px solid #B42318' : 'background: #FFFFFF; border: 2px solid #E2E5E0' + (done ? '; opacity: 0.6' : '')),
-          ltStyle: 'flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; ' + (good ? 'background: #2F7D3A; color: #FFFFFF' : bad ? 'background: #B42318; color: #FFFFFF' : 'background: #F0F2EF') };
+          style: 'display: flex; align-items: center; gap: 14px; width: 100%; min-height: 70px; padding: 12px 16px; border-radius: 18px; text-align: left; font-weight: 500; ' + (good ? 'background: #EAF6EC; border: 2px solid #2F7D3A' : bad ? 'background: #FDECEA; border: 2px solid #B42318' : 'background: #FFFFFF; border: 2px solid #E2E5E0' + (done ? '; opacity: 0.6' : '')),
+          ltStyle: 'flex: none; width: 38px; height: 38px; font-size: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; ' + (good ? 'background: #2F7D3A; color: #FFFFFF' : bad ? 'background: #B42318; color: #FFFFFF' : 'background: #F0F2EF') };
       });
-      v.verdict = ok ? '¡Correcto! +5 puntos' : 'No es la mejor opción';
+      v.verdict = ok ? '¡Muy bien! +5 puntos' : 'Casi. Mira la respuesta buena';
       v.expl = q.e;
-      v.explStyle = 'padding: 12px 14px; border-radius: 14px; font-size: 15px; ' + (ok ? 'background: #EAF6EC; color: #1E4D25' : 'background: #FDECEA; color: #7A1A12');
+      v.explStyle = 'display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 20px; ' + (ok ? 'background: #EAF6EC; color: #1E4D25' : 'background: #FFF4E5; color: #6E3A0C');
       v.nextLabel = st.qi < 2 ? 'Siguiente pregunta' : 'Continuar';
       v.nextQ = () => this.setState({ rt: st.qi < 2 ? Object.assign({}, st, { qi: st.qi + 1 }) : Object.assign({}, st, { ph: 'prac' }) });
     } else { v.opts = []; v.answered = false; }
@@ -914,10 +1078,11 @@ class Component extends DCLogic {
         open: t[1] ? () => this.go('ficha', { ficha: t[1] }) : null
       })) };
     }
-    let ficha = null, full = null;
+    let ficha = null, full = null, lite = null;
     if (s.ficha) {
       const f = FICHAS[s.ficha];
-      if (f.full) full = this.fullVals(s.ficha);
+      if (LITE[s.ficha] && !s.fullOf[s.ficha]) lite = this.liteVals(s.ficha);
+      else if (f.full) full = this.fullVals(s.ficha);
       else ficha = Object.assign({}, f, {
         area: CATS[f.cat].nombre,
         consejos: f.consejos.map((t, i) => ({ n: i + 1, t })),
@@ -972,15 +1137,17 @@ class Component extends DCLogic {
 
     return {
       isHome: scr === 'home', notHome: scr !== 'home', isCat: scr === 'cat',
-      isOldFicha: scr === 'ficha' && !!ficha, isFullFicha: scr === 'ficha' && !!full,
+      isOldFicha: scr === 'ficha' && !!ficha, isFullFicha: scr === 'ficha' && !!full, isLiteFicha: scr === 'ficha' && !!lite, lite,
+      setCards: (el) => { this.cardsEl = el; },
       isAct: scr === 'act', isSearch: scr === 'search', isAdmin: scr === 'admin', isReto: scr === 'reto' && !!s.rt,
       headerTitle: titles[scr] || '',
       showPts: scr === 'reto', totalPts, ptsLabel: totalPts + ' puntos',
       setScroll: (el) => { this.scrollEl = el; },
       back: () => {
+        this.stopVoice();
         const h = s.hist.slice();
         const prev = h.pop() || { screen: 'home', cat: null, ficha: null };
-        this.setState({ screen: prev.screen, cat: prev.cat, ficha: prev.ficha, hist: h });
+        this.setState({ screen: prev.screen, cat: prev.cat, ficha: prev.ficha, hist: h, card: 0 });
       },
       goHome: () => this.tab('home'), goAct: () => (scr === 'act' ? null : this.go('act')),
       goSearch: () => (scr === 'search' ? null : this.go('search')), goAdmin: () => this.go('admin'),
@@ -989,7 +1156,7 @@ class Component extends DCLogic {
       reto: this.retoVals() || { steps: [], ap: [], ll: [], opts: [] },
       hasNext: !!nx, allDone: !nx, next, retoRows, nDone, nDoneLabel: nDone === 1 ? 'reto completado' : 'retos completados',
       hasStreak: nDone > 0, streakText: nDone + (nDone === 1 ? ' reto completado' : ' retos completados'),
-      pilots: ['espalda', 'descanso', 'hidratacion', 'cuida-tu-corazon', 'muevete-para-cuidar-tu-salud'].map((id) => this.fichaItem(id)),
+      pilots: ['descanso', 'espalda', 'hidratacion', 'cuida-tu-corazon', 'muevete-para-cuidar-tu-salud'].map((id) => Object.assign(this.fichaItem(id), LITE[id] ? { area: 'Nuevo · versión fácil de leer' } : {})),
       hasAct: !!actSel, noAct: !actSel, actName: actSel ? actSel.nombre.toLowerCase() : '',
       actFichas: actSel ? actSel.fichas.map((id) => this.fichaItem(id)) : [],
       actProx: actSel ? actSel.prox : '',
