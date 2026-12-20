@@ -5,8 +5,8 @@ Web estática del prototipo móvil. Los textos sanitarios son **provisionales** 
 ## Desplegar en Coolify
 1. New Resource → repositorio de GitHub → `app-it`, rama `main`.
 2. Build Pack: **Dockerfile**. Puerto: **80**.
-3. Environment Variables: `PREIT_USUARIO` y `PREIT_CLAVE` (sin ellas no arranca).
-4. Domains: `https://tu-subdominio`. En el DNS de Hostinger, registro **A** del subdominio a la IP del VPS.
+3. No hace falta ninguna variable de entorno: la web es pública (sin contraseña).
+4. Domains: `https://tu-subdominio` (con https, Coolify pide el certificado solo). En el DNS de Hostinger, registro **A** del subdominio a la IP del VPS.
 5. Deploy. Health check: `/salud`.
 
 ## Cambiar el contenido
